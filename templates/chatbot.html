@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AUBIT Campus Assist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:#0a1628; --deep:#0d2147; --royal:#1a3a8f; --gold:#c8952a;
+      --gold-l:#f0b840; --white:#fff; --gray:#f4f6fb; --gray-mid:#8a9bb5;
+      --text:#1a2340; --body:#3d4f6e; --user-bg:#1a3a8f; --bot-bg:#fff;
+      --sidebar:280px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:#eef1f9;height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+
+    /* TOP BAR */
+    .topbar{background:linear-gradient(135deg,var(--navy),var(--deep));height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+    .logo{display:flex;align-items:center;gap:12px;}
+    .logo-em{width:38px;height:38px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:900;color:var(--navy);}
+    .logo-txt h1{color:#fff;font-family:'Playfair Display',serif;font-size:13px;line-height:1.2;}
+    .logo-txt p{color:var(--gold-l);font-size:10px;font-weight:500;}
+    .bot-badge{display:flex;align-items:center;gap:10px;}
+    .bot-av{width:36px;height:36px;background:linear-gradient(135deg,var(--royal),#2856c8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;}
+    .bot-name{color:#fff;font-size:13px;font-weight:600;}
+    .bot-status{display:flex;align-items:center;gap:4px;color:rgba(255,255,255,.6);font-size:11px;}
+    .s-dot{width:6px;height:6px;background:#2ecc71;border-radius:50%;animation:sdot 2s infinite;}
+    @keyframes sdot{0%,100%{opacity:1}50%{opacity:.3}}
+    .back-btn{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.8);text-decoration:none;font-size:12.5px;font-weight:500;background:rgba(255,255,255,.08);padding:7px 14px;border-radius:7px;transition:.2s;}
+    .back-btn:hover{background:rgba(255,255,255,.15);color:#fff;}
+
+    /* LAYOUT */
+    .main{display:flex;flex:1;overflow:hidden;}
+
+    /* SIDEBAR — Chat History */
+    .sidebar{width:var(--sidebar);background:var(--white);border-right:1px solid #dde3f0;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+    .sb-top{padding:14px 14px 10px;border-bottom:1px solid #eef0f8;flex-shrink:0;}
+    .new-chat-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--royal),#2856c8);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;box-shadow:0 2px 8px rgba(26,58,143,.2);}
+    .new-chat-btn:hover{background:linear-gradient(135deg,#2856c8,#3a6ae8);transform:translateY(-1px);}
+    .sb-section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-mid);padding:12px 14px 6px;}
+    .chat-history-list{flex:1;overflow-y:auto;padding:0 8px 10px;}
+    .chat-history-list::-webkit-scrollbar{width:4px;}
+    .chat-history-list::-webkit-scrollbar-thumb{background:#c8d0e8;border-radius:2px;}
+    .history-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:.2s;group:relative;margin-bottom:2px;}
+    .history-item:hover{background:#f0f3ff;}
+    .history-item.active{background:#e6ecff;border:1px solid #c8d4f0;}
+    .history-item .h-icon{font-size:14px;flex-shrink:0;width:22px;text-align:center;}
+    .history-item .h-text{flex:1;min-width:0;}
+    .history-item .h-title{font-size:12.5px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;}
+    .history-item .h-time{font-size:10px;color:var(--gray-mid);margin-top:1px;}
+    .history-item .h-del{opacity:0;background:none;border:none;color:#c0390f;font-size:13px;cursor:pointer;padding:2px 4px;border-radius:4px;flex-shrink:0;transition:.15s;}
+    .history-item:hover .h-del{opacity:1;}
+    .history-item .h-del:hover{background:#fde8e4;}
+    .no-history{text-align:center;padding:28px 14px;color:var(--gray-mid);font-size:12px;line-height:1.7;}
+    .no-history .nh-icon{font-size:30px;display:block;margin-bottom:8px;opacity:.5;}
+    .sb-contact{padding:12px 14px;border-top:1px solid #eef0f8;flex-shrink:0;}
+    .sb-contact-box{background:linear-gradient(135deg,var(--deep),var(--royal));border-radius:10px;padding:12px;color:#fff;}
+    .sb-contact-box h4{font-size:11px;font-weight:700;color:var(--gold-l);margin-bottom:6px;letter-spacing:.5px;}
+    .sb-contact-box p{font-size:11px;line-height:1.8;color:rgba(255,255,255,.82);}
+    .sb-contact-box a{color:var(--gold-l);text-decoration:none;}
+
+    /* CHAT AREA */
+    .chat-area{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+    .msgs{flex:1;overflow-y:auto;padding:22px 22px 12px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth;}
+    .msgs::-webkit-scrollbar{width:4px;}
+    .msgs::-webkit-scrollbar-thumb{background:#c8d0e8;border-radius:2px;}
+
+    /* WELCOME */
+    .welcome{text-align:center;padding:22px 28px;background:var(--white);border-radius:18px;border:1px solid #e4e9f5;box-shadow:0 2px 10px rgba(0,0,0,.05);max-width:520px;margin:0 auto;}
+    .welcome .w-icon{font-size:44px;display:block;margin-bottom:10px;}
+    .welcome h2{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);margin-bottom:6px;}
+    .welcome p{font-size:13.5px;color:var(--body);line-height:1.7;}
+    .wchips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px;}
+    .wchip{background:var(--gray);border:1px solid #dde3f0;color:var(--royal);font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:18px;cursor:pointer;transition:.2s;}
+    .wchip:hover{background:#dce4ff;border-color:var(--royal);}
+
+    /* MESSAGES */
+    .msg{display:flex;gap:10px;max-width:80%;animation:msgin .28s ease-out;}
+    @keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .msg.user{align-self:flex-end;flex-direction:row-reverse;}
+    .msg.bot{align-self:flex-start;}
+    .av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+    .av.b{background:linear-gradient(135deg,var(--royal),#2856c8);color:#fff;}
+    .av.u{background:linear-gradient(135deg,#2856c8,var(--royal));color:#fff;font-size:12px;font-weight:700;}
+    .bbl{padding:11px 16px;border-radius:16px;font-size:13.5px;line-height:1.65;}
+    .bot .bbl{background:var(--white);color:var(--text);border:1px solid #e4e9f5;border-radius:4px 16px 16px 16px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+    .user .bbl{background:var(--user-bg);color:#fff;border-radius:16px 4px 16px 16px;}
+    .bbl ul,.bbl ol{padding-left:16px;margin:6px 0;}
+    .bbl li{margin-bottom:4px;}
+    .bbl strong{font-weight:600;}
+    .bbl p{margin-bottom:5px;}
+    .bbl p:last-child{margin-bottom:0;}
+    .bbl table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;}
+    .bbl th{background:#eef0f8;padding:7px 10px;text-align:left;font-weight:600;border:1px solid #dde3f0;}
+    .bbl td{padding:6px 10px;border:1px solid #dde3f0;}
+    .msg-time{font-size:10px;color:var(--gray-mid);margin-top:3px;padding:0 3px;}
+    .msg.bot .msg-time{text-align:left;}
+    .msg.user .msg-time{text-align:right;}
+
+    /* TTS button */
+    .tts-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
+    .tts-btn{background:none;border:1px solid #dde3f0;color:var(--gray-mid);font-size:11px;padding:3px 10px;border-radius:12px;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;}
+    .tts-btn:hover{color:var(--royal);border-color:var(--royal);background:#f0f3ff;}
+    .tts-btn.speaking{color:var(--gold);border-color:var(--gold);background:#fff8ec;}
+
+    /* CURSOR blink */
+    .cursor{display:inline-block;width:2px;height:14px;background:var(--royal);animation:blink .6s infinite;vertical-align:middle;margin-left:2px;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+    /* CORRECTION NOTICE */
+    .correction-notice{background:#fffbea;border:1px solid #f0d060;border-radius:8px;padding:7px 12px;font-size:12px;color:#856404;margin-bottom:-8px;align-self:flex-start;max-width:80%;}
+    .correction-notice b{color:#5a4202;}
+
+    /* TYPING */
+    .typing-wrap{display:flex;gap:10px;align-self:flex-start;animation:msgin .28s ease-out;}
+    .typing-bbl{background:var(--white);border:1px solid #e4e9f5;border-radius:4px 16px 16px 16px;padding:12px 16px;display:flex;align-items:center;gap:4px;}
+    .dot{width:6px;height:6px;background:var(--gray-mid);border-radius:50%;animation:tdot 1.2s infinite;}
+    .dot:nth-child(2){animation-delay:.2s;}
+    .dot:nth-child(3){animation-delay:.4s;}
+    @keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+
+    /* ASK MANAGEMENT */
+    .ask-mgmt-wrap{align-self:flex-start;margin-top:-6px;}
+    .ask-mgmt-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#e8511a,#c0390f);color:#fff;border:none;padding:9px 18px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 3px 10px rgba(192,57,15,.25);font-family:'DM Sans',sans-serif;}
+    .ask-mgmt-btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(192,57,15,.35);}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.2s;}
+    .modal-overlay.open{opacity:1;pointer-events:all;}
+    .modal{background:#fff;border-radius:16px;padding:28px 28px 24px;width:420px;max-width:94vw;box-shadow:0 20px 60px rgba(0,0,0,.2);transform:scale(.95);transition:.2s;}
+    .modal-overlay.open .modal{transform:scale(1);}
+    .modal h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--text);margin-bottom:6px;}
+    .modal p{font-size:13px;color:var(--body);margin-bottom:18px;line-height:1.6;}
+    .modal label{display:block;font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .modal input,.modal textarea{width:100%;border:1.5px solid #dde3f0;border-radius:8px;padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--text);margin-bottom:14px;outline:none;transition:.2s;}
+    .modal input:focus,.modal textarea:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(26,58,143,.08);}
+    .modal textarea{resize:none;height:90px;}
+    .modal-btns{display:flex;gap:10px;justify-content:flex-end;}
+    .btn-cancel{background:var(--gray);border:1.5px solid #dde3f0;color:var(--body);padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;}
+    .btn-cancel:hover{border-color:var(--gray-mid);color:var(--text);}
+    .btn-send{background:var(--royal);border:none;color:#fff;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;}
+    .btn-send:hover{background:#2856c8;}
+    .btn-send:disabled{background:#aab5cc;cursor:not-allowed;}
+    .modal-success{text-align:center;padding:10px 0;}
+    .modal-success .s-icon{font-size:42px;display:block;margin-bottom:10px;}
+    .modal-success p{font-size:14px;color:var(--body);line-height:1.6;}
+
+    /* INPUT AREA */
+    .input-area{background:#fff;border-top:1px solid #e4e9f5;padding:14px 20px 16px;flex-shrink:0;}
+    .input-wrap{display:flex;gap:10px;align-items:flex-end;background:var(--gray);border:2px solid #dde3f0;border-radius:14px;padding:9px 12px;transition:.2s;}
+    .input-wrap:focus-within{border-color:var(--royal);box-shadow:0 0 0 3px rgba(26,58,143,.08);background:#fff;}
+    #user-input{flex:1;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);resize:none;outline:none;max-height:110px;line-height:1.5;}
+    #user-input::placeholder{color:#aab5cc;}
+    .input-bottom-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+
+    /* Voice button */
+    .voice-btn{width:32px;height:32px;background:none;border:1.5px solid #dde3f0;border-radius:8px;color:var(--gray-mid);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0;}
+    .voice-btn:hover{border-color:var(--royal);color:var(--royal);}
+    .voice-btn.listening{border-color:#e8511a;color:#e8511a;animation:vpulse 1s infinite;}
+    .voice-btn svg{width:15px;height:15px;}
+    @keyframes vpulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+    #send-btn{width:38px;height:38px;background:var(--royal);border:none;border-radius:9px;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0;}
+    #send-btn:hover{background:var(--gold);}
+    #send-btn:disabled{background:#c8d0e8;cursor:not-allowed;}
+    .input-hint{font-size:11px;color:var(--gray-mid);}
+
+    /* Fixed Ask Management Button in input bar */
+    .ask-mgmt-fixed-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#1a3a8f,#2856c8);color:#fff;border:none;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 2px 8px rgba(26,58,143,.25);font-family:'DM Sans',sans-serif;white-space:nowrap;}
+    .ask-mgmt-fixed-btn:hover{background:linear-gradient(135deg,#c8952a,#f0b840);color:var(--navy);box-shadow:0 3px 12px rgba(200,149,42,.35);transform:translateY(-1px);}
+
+    /* Voice status banner */
+    .voice-status{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(10,22,40,0.92);border:1px solid rgba(248,183,64,0.4);border-radius:40px;padding:8px 22px;display:flex;align-items:center;gap:10px;font-size:12px;color:#f0b840;z-index:50;opacity:0;pointer-events:none;transition:.3s;}
+    .voice-status.show{opacity:1;}
+    .vring{width:10px;height:10px;background:#e8511a;border-radius:50%;animation:vring 1s infinite;}
+    @keyframes vring{0%,100%{transform:scale(1)}50%{transform:scale(1.5);opacity:.5}}
+
+    @media(max-width:768px){
+      .sidebar{display:none;}
+      .msgs{padding:14px;}
+      .msg{max-width:92%;}
+      .topbar{padding:0 12px;}
+      .logo-txt p{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-em">AU</div>
+    <div class="logo-txt">
+      <h1>University College of Engineering, BIT Campus</h1>
+      <p>Anna University, Tiruchirappalli – 620 024</p>
+    </div>
+  </div>
+  <div class="bot-badge">
+    <div class="bot-av">🤖</div>
+    <div>
+      <div class="bot-name">AUBIT Campus Assist</div>
+      <div class="bot-status"><div class="s-dot"></div> Online · RAG Powered</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <a href="/my-queries" class="back-btn" style="background:rgba(200,149,42,0.15);border-color:rgba(200,149,42,0.3);color:var(--gold-l);">📬 My Queries</a>
+    <a href="/" class="back-btn">← Home</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR — Chat History -->
+  <div class="sidebar">
+    <div class="sb-top">
+      <button class="new-chat-btn" onclick="startNewChat()">
+        ✏️ New Chat
+      </button>
+    </div>
+    <div class="sb-section-label">Recent Chats</div>
+    <div class="chat-history-list" id="chatHistoryList">
+      <div class="no-history" id="noHistoryMsg">
+        <span class="nh-icon">💬</span>
+        Your conversations will<br>appear here
+      </div>
+    </div>
+    <div class="sb-contact">
+      <div class="sb-contact-box">
+        <h4>📞 DIRECT CONTACT</h4>
+        <p>
+          <strong>Help Desk:</strong><br>
+          <a href="tel:04312407095">0431-2407095</a><br>
+          <a href="mailto:helpdesk_ucebit@annauniv.edu">helpdesk_ucebit@annauniv.edu</a><br><br>
+          <strong>College:</strong><br>
+          <a href="tel:04312407946">0431-2407946</a><br>
+          <a href="mailto:info@aubit.edu.in">info@aubit.edu.in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-area">
+    <div class="msgs" id="msgs">
+      <!-- Welcome block rendered by JS -->
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea id="user-input" rows="1" placeholder="Ask me anything about AUBIT…"></textarea>
+        <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Voice Input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <button id="send-btn" onclick="sendMessage()" title="Send">➤</button>
+      </div>
+      <div class="input-bottom-row">
+        <p class="input-hint">Enter to send · Shift+Enter new line · 🎤 Voice · 🔊 TTS</p>
+        <button class="ask-mgmt-fixed-btn" onclick="openAskAdminModal('')" title="Send your query to AUBIT Administration">
+          📨 Ask Admin
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VOICE STATUS -->
+<div class="voice-status" id="voiceStatus">
+  <div class="vring"></div>
+  <span>Listening… speak your question</span>
+</div>
+
+<!-- ASK ADMIN MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <div id="modal-form-view">
+      <h3>📨 Ask the Admin</h3>
+      <p>Send your question directly to the AUBIT administration. Check <a href="/my-queries" style="color:var(--royal);">My Queries</a> for their response.</p>
+      <label for="m-query">Your Question *</label>
+      <textarea id="m-query" placeholder="Describe your query in detail…"></textarea>
+      <div id="modal-error" style="color:#c0390f;font-size:12px;margin-bottom:10px;display:none;"></div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeAskAdminModal()">Cancel</button>
+        <button class="btn-send" id="modal-send-btn" onclick="submitAskAdmin()">📤 Send to Admin</button>
+      </div>
+    </div>
+    <div id="modal-success-view" class="modal-success" style="display:none;">
+      <span class="s-icon">✅</span>
+      <p id="modal-success-msg"></p>
+      <div class="modal-btns" style="justify-content:center;margin-top:14px;">
+        <button class="btn-cancel" onclick="closeAskAdminModal()">Close</button>
+        <a href="/my-queries" style="display:inline-block;background:var(--royal);color:#fff;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-left:10px;">📬 View My Queries</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const msgsDiv  = document.getElementById('msgs');
+  const inputEl  = document.getElementById('user-input');
+  const sendBtn  = document.getElementById('send-btn');
+  let history    = [];
+  let pendingQ   = '';
+  let ttsActive  = null;
+  let ttsBtn     = null;
+  let recognition = null;
+  let isListening = false;
+
+  // ── Chat History (localStorage) ──────────────────────────────────
+  const STORAGE_KEY = 'aubit_chat_sessions';
+  let sessions = [];        // [{id, title, time, messages:[{role,content}]}]
+  let currentSessionId = null;
+
+  function loadSessions() {
+    try { sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch(e) { sessions = []; }
+  }
+
+  function saveSessions() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions.slice(0,30))); }
+    catch(e) {}
+  }
+
+  function getSessionIcon(title) {
+    const t = title.toLowerCase();
+    if (t.includes('fee') || t.includes('cost') || t.includes('price')) return '💰';
+    if (t.includes('hostel') || t.includes('accommodation')) return '🏠';
+    if (t.includes('placement') || t.includes('job') || t.includes('recruit')) return '💼';
+    if (t.includes('scholarship')) return '🏆';
+    if (t.includes('admission') || t.includes('apply') || t.includes('enroll')) return '📝';
+    if (t.includes('course') || t.includes('programme') || t.includes('department')) return '📚';
+    if (t.includes('research') || t.includes('lab') || t.includes('project')) return '🔬';
+    if (t.includes('sports') || t.includes('gym')) return '⚽';
+    if (t.includes('exam') || t.includes('result')) return '📋';
+    if (t.includes('contact') || t.includes('phone') || t.includes('email')) return '📞';
+    return '💬';
+  }
+
+  function renderHistoryList() {
+    const list = document.getElementById('chatHistoryList');
+    const noMsg = document.getElementById('noHistoryMsg');
+    if (!sessions.length) {
+      list.innerHTML = '<div class="no-history" id="noHistoryMsg"><span class="nh-icon">💬</span>Your conversations will<br>appear here</div>';
+      return;
+    }
+    list.innerHTML = sessions.map(s => `
+      <div class="history-item ${s.id === currentSessionId ? 'active' : ''}" onclick="loadSession('${s.id}')" id="hist-${s.id}">
+        <span class="h-icon">${getSessionIcon(s.title)}</span>
+        <div class="h-text">
+          <div class="h-title">${escHtml(s.title)}</div>
+          <div class="h-time">${s.time}</div>
+        </div>
+        <button class="h-del" onclick="deleteSession(event,'${s.id}')" title="Delete">🗑</button>
+      </div>`).join('');
+  }
+
+  function createSession(firstMessage) {
+    const id = Date.now().toString();
+    const title = firstMessage.length > 40 ? firstMessage.slice(0,40)+'…' : firstMessage;
+    const now = new Date();
+    const time = now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}) + ' · ' +
+                 now.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+    const session = {id, title, time, messages: []};
+    sessions.unshift(session);
+    currentSessionId = id;
+    saveSessions();
+    renderHistoryList();
+    return session;
+  }
+
+  function updateCurrentSession() {
+    const s = sessions.find(x => x.id === currentSessionId);
+    if (s) { s.messages = [...history]; saveSessions(); }
+  }
+
+  function loadSession(id) {
+    const s = sessions.find(x => x.id === id);
+    if (!s) return;
+    currentSessionId = id;
+    history = [...s.messages];
+
+    // Re-render messages
+    msgsDiv.innerHTML = '';
+    for (let i = 0; i < history.length; i++) {
+      const m = history[i];
+      if (m.role === 'user') appendUserMsgStatic(m.content);
+      else if (m.role === 'assistant') appendBotMsgStatic(m.content);
+    }
+    if (!history.length) showWelcome();
+    renderHistoryList();
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  }
+
+  function deleteSession(e, id) {
+    e.stopPropagation();
+    sessions = sessions.filter(x => x.id !== id);
+    saveSessions();
+    if (currentSessionId === id) {
+      startNewChat();
+    } else {
+      renderHistoryList();
+    }
+  }
+
+  function startNewChat() {
+    currentSessionId = null;
+    history = [];
+    pendingQ = '';
+    msgsDiv.innerHTML = '';
+    showWelcome();
+    renderHistoryList();
+    inputEl.value = '';
+    inputEl.focus();
+  }
+
+  function showWelcome() {
+    const wb = document.createElement('div');
+    wb.className = 'welcome'; wb.id = 'welcomeBlock';
+    wb.innerHTML = `
+      <span class="w-icon">🎓</span>
+      <h2>Welcome to AUBIT Campus Assist!</h2>
+      <p>Ask me anything about <strong>University College of Engineering, BIT Campus</strong> — courses, fees, hostel, admissions, placements and more.</p>
+      <div class="wchips">
+        <span class="wchip" onclick="sendQ('What UG courses does AUBIT offer?')">📚 Courses</span>
+        <span class="wchip" onclick="sendQ('What is the annual fee for UG courses?')">💰 Fees</span>
+        <span class="wchip" onclick="sendQ('Tell me about hostel facilities')">🏠 Hostel</span>
+        <span class="wchip" onclick="sendQ('How to apply for admission?')">📝 Admissions</span>
+        <span class="wchip" onclick="sendQ('Tell me about placements at AUBIT')">💼 Placements</span>
+      </div>`;
+    msgsDiv.appendChild(wb);
+  }
+
+  // Static (no typing animation) append for history replay
+  function appendUserMsgStatic(text) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg user';
+    wrap.innerHTML = `<div class="av u">U</div><div><div class="bbl">${escHtml(text)}</div></div>`;
+    msgsDiv.appendChild(wrap);
+  }
+  function appendBotMsgStatic(text) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg bot';
+    wrap.innerHTML = `<div class="av b">🤖</div><div><div class="bbl">${mdToHtml(text)}</div></div>`;
+    msgsDiv.appendChild(wrap);
+  }
+
+  // Init
+  loadSessions();
+  renderHistoryList();
+  showWelcome();
+
+  // Auto-resize textarea
+  inputEl.addEventListener('input', () => {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + 'px';
+  });
+  inputEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+
+  function getTime() {
+    return new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+  }
+
+  // ── Markdown → HTML ─────────────────────────────────────────────
+  function mdToHtml(text) {
+    text = text.replace(/\|(.+)\|\n\|[-| :]+\|\n((?:\|.+\|\n?)+)/g, (_, header, rows) => {
+      const ths = header.split('|').filter(c=>c.trim()).map(c=>`<th>${c.trim()}</th>`).join('');
+      const trs = rows.trim().split('\n').map(row => {
+        const tds = row.split('|').filter(c=>c.trim()).map(c=>`<td>${c.trim()}</td>`).join('');
+        return `<tr>${tds}</tr>`;
+      }).join('');
+      return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    });
+    text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    const lines = text.split('\n');
+    let html = '', inUL = false, inOL = false;
+    for (let line of lines) {
+      const bm = line.match(/^[•\-]\s+(.*)/);
+      const nm = line.match(/^\d+\.\s+(.*)/);
+      if (bm) {
+        if (inOL) { html += '</ol>'; inOL = false; }
+        if (!inUL) { html += '<ul>'; inUL = true; }
+        html += `<li>${bm[1]}</li>`;
+      } else if (nm) {
+        if (inUL) { html += '</ul>'; inUL = false; }
+        if (!inOL) { html += '<ol>'; inOL = true; }
+        html += `<li>${nm[1]}</li>`;
+      } else {
+        if (inUL) { html += '</ul>'; inUL = false; }
+        if (inOL) { html += '</ol>'; inOL = false; }
+        if (line.trim()) html += `<p>${line}</p>`;
+      }
+    }
+    if (inUL) html += '</ul>';
+    if (inOL) html += '</ol>';
+    return html;
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ── Typing effect ────────────────────────────────────────────────
+  async function typeIntoElement(el, fullText, speed = 18) {
+    el.innerHTML = '';
+    const chars = fullText.split('');
+    let built = '';
+    for (let i = 0; i < chars.length; i++) {
+      built += chars[i];
+      el.innerHTML = mdToHtml(built) + '<span class="cursor"></span>';
+      msgsDiv.scrollTop = msgsDiv.scrollHeight;
+      await new Promise(r => setTimeout(r, speed));
+    }
+    el.innerHTML = mdToHtml(fullText);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  }
+
+  // ── Append user message ──────────────────────────────────────────
+  function appendUserMsg(text) {
+    const wb = document.getElementById('welcomeBlock');
+    if (wb) wb.remove();
+    const wrap = document.createElement('div');
+    wrap.className = 'msg user';
+    const av = document.createElement('div');
+    av.className = 'av u';
+    av.textContent = 'U';
+    const inner = document.createElement('div');
+    const bbl = document.createElement('div');
+    bbl.className = 'bbl';
+    bbl.textContent = text;
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    time.textContent = getTime();
+    inner.appendChild(bbl);
+    inner.appendChild(time);
+    wrap.appendChild(av);
+    wrap.appendChild(inner);
+    msgsDiv.appendChild(wrap);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  }
+
+  // ── Append bot message with typing effect ────────────────────────
+  async function appendBotMsg(text) {
+    const wb = document.getElementById('welcomeBlock');
+    if (wb) wb.remove();
+    const wrap = document.createElement('div');
+    wrap.className = 'msg bot';
+    const av = document.createElement('div');
+    av.className = 'av b';
+    av.textContent = '🤖';
+    const inner = document.createElement('div');
+    const bbl = document.createElement('div');
+    bbl.className = 'bbl';
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    time.textContent = getTime();
+
+    // TTS row
+    const ttsRow = document.createElement('div');
+    ttsRow.className = 'tts-row';
+    const btn = document.createElement('button');
+    btn.className = 'tts-btn';
+    btn.innerHTML = '🔊 Read aloud';
+    btn.onclick = () => speakText(text, btn);
+    ttsRow.appendChild(btn);
+
+    inner.appendChild(bbl);
+    inner.appendChild(time);
+    inner.appendChild(ttsRow);
+    wrap.appendChild(av);
+    wrap.appendChild(inner);
+    msgsDiv.appendChild(wrap);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+
+    // Typing effect
+    await typeIntoElement(bbl, text, 16);
+    return wrap;
+  }
+
+  // ── Correction notice ────────────────────────────────────────────
+  function appendCorrection(original, corrected) {
+    const d = document.createElement('div');
+    d.className = 'correction-notice';
+    d.innerHTML = `🔤 Auto-corrected: "<b>${escHtml(original)}</b>" → "<b>${escHtml(corrected)}</b>"`;
+    msgsDiv.appendChild(d);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  }
+
+  // ── Typing indicator ─────────────────────────────────────────────
+  function showTyping() {
+    const wb = document.getElementById('welcomeBlock');
+    if (wb) wb.remove();
+    const d = document.createElement('div');
+    d.className = 'typing-wrap'; d.id = 'typing';
+    d.innerHTML = `<div class="av b">🤖</div><div class="typing-bbl"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+    msgsDiv.appendChild(d);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  }
+  function hideTyping() { const t = document.getElementById('typing'); if(t) t.remove(); }
+
+  // ── Send message ─────────────────────────────────────────────────
+  async function sendMessage(text) {
+    const msg = text || inputEl.value.trim();
+    if (!msg || sendBtn.disabled) return;
+    if (!text) { inputEl.value = ''; inputEl.style.height = 'auto'; }
+
+    // Create a new session on first message
+    if (!currentSessionId) {
+      createSession(msg);
+    }
+
+    appendUserMsg(msg);
+    history.push({role:'user', content: msg});
+    pendingQ = msg;
+    sendBtn.disabled = true;
+    showTyping();
+
+    try {
+      const res  = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({messages: history})
+      });
+      const data = await res.json();
+      hideTyping();
+
+      // Spell correction notice
+      if (data.corrected_query && data.corrected_query.toLowerCase() !== msg.toLowerCase()) {
+        appendCorrection(msg, data.corrected_query);
+      }
+
+      const reply = data.reply || 'Sorry, I encountered an issue. Please try again.';
+      await appendBotMsg(reply);
+      history.push({role:'assistant', content: reply});
+      updateCurrentSession();
+
+      if (data.ask_admin) {
+        appendAskMgmtBtn(msg);
+      }
+    } catch(err) {
+      hideTyping();
+      await appendBotMsg('Sorry, I\'m having trouble. Please contact Help Desk: **0431-2407095**.');
+    } finally {
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+
+  function sendQ(text) { sendMessage(text); }
+
+  // ── TTS ──────────────────────────────────────────────────────────
+  function speakText(text, btn) {
+    if (!window.speechSynthesis) { alert('TTS not supported in your browser.'); return; }
+    if (ttsActive && ttsBtn === btn) {
+      window.speechSynthesis.cancel();
+      ttsActive = null;
+      btn.classList.remove('speaking');
+      btn.innerHTML = '🔊 Read aloud';
+      ttsBtn = null;
+      return;
+    }
+    if (ttsActive) {
+      window.speechSynthesis.cancel();
+      if (ttsBtn) { ttsBtn.classList.remove('speaking'); ttsBtn.innerHTML = '🔊 Read aloud'; }
+    }
+    const clean = text.replace(/[*•#→]/g,'').replace(/\s+/g,' ').trim();
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.rate = 0.95; utter.pitch = 1; utter.lang = 'en-IN';
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(v=>v.lang==='en-IN') || voices.find(v=>v.lang.startsWith('en'));
+    if (v) utter.voice = v;
+    btn.classList.add('speaking');
+    btn.innerHTML = '⏹ Stop';
+    ttsActive = utter; ttsBtn = btn;
+    utter.onend = utter.onerror = () => {
+      btn.classList.remove('speaking'); btn.innerHTML = '🔊 Read aloud';
+      ttsActive = null; ttsBtn = null;
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  // ── Voice input ──────────────────────────────────────────────────
+  function toggleVoice() {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      alert('Voice input requires Chrome or Edge browser.');
+      return;
+    }
+    if (isListening) { recognition && recognition.stop(); return; }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SR();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = true;
+    recognition.onstart = () => {
+      isListening = true;
+      document.getElementById('voiceBtn').classList.add('listening');
+      document.getElementById('voiceStatus').classList.add('show');
+    };
+    recognition.onresult = e => {
+      let t = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+      inputEl.value = t;
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + 'px';
+    };
+    recognition.onend = () => {
+      isListening = false;
+      document.getElementById('voiceBtn').classList.remove('listening');
+      document.getElementById('voiceStatus').classList.remove('show');
+      if (inputEl.value.trim()) sendMessage();
+    };
+    recognition.onerror = e => {
+      isListening = false;
+      document.getElementById('voiceBtn').classList.remove('listening');
+      document.getElementById('voiceStatus').classList.remove('show');
+    };
+    recognition.start();
+  }
+
+  // ── Ask Admin button ─────────────────────────────────────────────
+  function appendAskMgmtBtn(query) {
+    const wrap = document.createElement('div');
+    wrap.className = 'ask-mgmt-wrap';
+    const btn = document.createElement('button');
+    btn.className = 'ask-mgmt-btn';
+    btn.innerHTML = '📨 Ask Admin';
+    btn.onclick = () => openAskAdminModal(query);
+    wrap.appendChild(btn);
+    msgsDiv.appendChild(wrap);
+    msgsDiv.scrollTop = msgsDiv.scrollHeight;
+  }
+
+  // ── Ask Admin Modal ──────────────────────────────────────────────
+  function openAskAdminModal(query) {
+    document.getElementById('m-query').value = query || '';
+    document.getElementById('modal-error').style.display = 'none';
+    document.getElementById('modal-form-view').style.display = 'block';
+    document.getElementById('modal-success-view').style.display = 'none';
+    document.getElementById('modal-send-btn').disabled = false;
+    document.getElementById('modal-send-btn').textContent = '📤 Send to Admin';
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function closeAskAdminModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('modal-overlay')) closeAskAdminModal();
+  });
+
+  async function submitAskAdmin() {
+    const query = document.getElementById('m-query').value.trim();
+    const errEl = document.getElementById('modal-error');
+    errEl.style.display = 'none';
+    if (!query) {
+      errEl.textContent = 'Please enter your query.';
+      errEl.style.display = 'block'; return;
+    }
+    const btn = document.getElementById('modal-send-btn');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res  = await fetch('/api/ask_admin', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({query})
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('modal-form-view').style.display = 'none';
+        document.getElementById('modal-success-view').style.display = 'block';
+        document.getElementById('modal-success-msg').textContent = data.message;
+      } else {
+        errEl.textContent = data.message || 'Failed to send query.';
+        errEl.style.display = 'block';
+        btn.disabled = false; btn.textContent = '📤 Send to Admin';
+      }
+    } catch(e) {
+      errEl.textContent = 'Connection error. Please contact Help Desk: 0431-2407095';
+      errEl.style.display = 'block';
+      btn.disabled = false; btn.textContent = '📤 Send to Admin';
+    }
+  }
+
+  // Preload voices
+  if (window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  inputEl.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+Department: Computer Applications (MCA)
+College: University College of Engineering, Bharathidasan Institute of Technology Campus,
+Anna University, Tiruchirappalli – 620 024.
+
+Vision:
+Our vision is to attain the center of excellence and to make the students compete in national and international professional environments, and to develop a cadre of socially responsive managers, technocrats, entrepreneurs and professionals, thereby fulfilling the contemporary needs of industry, business, government, voluntary service organisations and the community at large, both nationally and internationally.
+
+Mission:
+Our mission is to impart value-added, quality-assured education in the field of Computer Applications and training, to carry out research and consultancy in consonance with the vision of the University, by providing state-of-the-art infrastructure and a learner-friendly atmosphere, in synergy with innovative pedagogy and global networking, to produce world-class technocrats.
+
+Courses Offered:
+- MCA (Master of Computer Applications)
+- MCA Lateral Entry
+- Ph.D in Computer Applications
+
+Profile:
+The Department of Computer Applications was established in the year 2007 and offers a three-year MCA programme in regular mode with the objective of imparting quality education in the field of Computer Applications.
+The department provides state-of-the-art computing facilities to the students with emphasis on computer applications.
+It has eight faculty members, of which four hold Doctorate degrees, and all are actively involved in research besides teaching.
+Nearly 155 publications have been published in reputed national and international journals and conferences.
+Faculty members regularly participate in refresher courses, winter/summer schools and conferences to keep pace with growing technologies.
+The persistence of the dedicated faculty in maintaining standards is evident from successful placements and the quality of graduating students.
+
+Academic and Training Focus:
+The programme aims to give an immersive professional experience to students and improve their organisational skills and group dynamics.
+Students are motivated to handle seminars and participate in group discussions to acquire further competence for rising societal needs.
+The department promotes university–industry collaboration by identifying areas such as Data Structures and Algorithms, Computer Networks, Data Mining, Mobile Ad-hoc Networking, Grid Computing, Cloud Computing and Pervasive Computing technologies.
+Participation in co-curricular and extra-curricular activities is encouraged to bring out the talents of students.
+
+Important Department Links (for more details like faculty, seminars, labs, placements):
+- About: Computer Applications – main department page.
+- Faculty: computer-applications-faculty – list of faculty members.
+- Seminar: computer-application-seminar – seminars conducted by the department.
+- Lab Facilities: computer-application-lab-facilities – details of computer labs and infrastructure.
+- Placement Details: computer-application-placement-details – MCA placement statistics and recruiting companies.
+- Gallery: computer-applications-gallery – photos of events, labs and activities.
+- Contact: computer-applications-contact – detailed department contact information.
+
+Quick Links related to students:
+From the page you can also navigate to important resources like:
+- Hostel information (Hostel PDF).
+- Facilities and Services.
+- Sports.
+- Anti Ragging.
+- Funding Agencies and Patents.
+- Scholarships.
+- First Year Coordinator and Help Desk.
+
+Typical queries this file can answer:
+- “What is the vision of MCA department?”
+- “What courses does Computer Applications department offer?”
+- “When was MCA department started?”
+- “What technologies are focused in MCA department?”
+- “How is placement and research culture in MCA department?”.
+
+Contact:
+University College of Engineering, BIT Campus,
+Anna University, Tiruchirappalli – 620 024.
+Phone: 0431-2407946
+Email: info@aubit.edu.in

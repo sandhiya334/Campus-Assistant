@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login – AUBIT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --navy:#0a1628; --deep:#0d2147; --royal:#1a3a8f; --gold:#c8952a; --gold-l:#f0b840; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'DM Sans',sans-serif; min-height:100vh;
+      background:linear-gradient(135deg,#0a0a1a 0%,#1a0a2a 50%,#0a1628 100%);
+      display:flex; align-items:center; justify-content:center; padding:20px;
+    }
+    .card {
+      background:#fff; border-radius:20px;
+      box-shadow:0 24px 80px rgba(0,0,0,0.5);
+      width:100%; max-width:400px; overflow:hidden;
+    }
+    .card-header {
+      background:linear-gradient(135deg,#1a0a2a,#0a1628);
+      padding:32px; text-align:center;
+    }
+    .shield {
+      width:64px; height:64px; background:var(--gold); border-radius:16px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:30px; margin:0 auto 14px;
+      box-shadow:0 0 0 4px rgba(200,149,42,0.3);
+    }
+    .card-header h1 { color:#fff; font-family:'Playfair Display',serif; font-size:20px; }
+    .card-header p { color:var(--gold-l); font-size:12px; margin-top:6px; }
+    .card-body { padding:32px; }
+    .form-title { font-size:18px; font-weight:700; color:#1a2340; margin-bottom:4px; }
+    .form-sub { font-size:13px; color:#3d4f6e; margin-bottom:22px; }
+    .field { margin-bottom:16px; }
+    label { display:block; font-size:12.5px; font-weight:600; color:#1a2340; margin-bottom:6px; }
+    input {
+      width:100%; border:1.5px solid #dde3f0; border-radius:10px;
+      padding:11px 14px; font-family:'DM Sans',sans-serif;
+      font-size:14px; color:#1a2340; outline:none; transition:.2s; background:#fafbff;
+    }
+    input:focus { border-color:#1a0a2a; box-shadow:0 0 0 3px rgba(26,10,42,.1); background:#fff; }
+    .btn {
+      width:100%; background:linear-gradient(135deg,#1a0a2a,#2a1040);
+      color:#fff; border:none; border-radius:10px;
+      padding:13px; font-family:'DM Sans',sans-serif;
+      font-size:15px; font-weight:700; cursor:pointer; transition:.2s; margin-top:6px;
+    }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(26,10,42,.4); }
+    .error-box {
+      background:#fff0f0; border:1px solid #ffc0c0; border-radius:8px;
+      padding:10px 14px; font-size:13px; color:#c0390f; margin-bottom:14px;
+    }
+    .back-link { text-align:center; margin-top:18px; font-size:13px; }
+    .back-link a { color:var(--royal); font-weight:600; text-decoration:none; }
+    .back-link a:hover { text-decoration:underline; }
+    .warning-box {
+      background:#fffbea; border:1px solid #f0d060; border-radius:8px;
+      padding:10px 14px; font-size:12px; color:#856404; margin-bottom:14px;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <div class="shield">🔐</div>
+    <h1>Admin Panel</h1>
+    <p>AUBIT Administration Access</p>
+  </div>
+  <div class="card-body">
+    <div class="form-title">Admin Sign In</div>
+    <div class="form-sub">Restricted access — authorised personnel only</div>
+
+    <div class="warning-box">⚠️ This area is for AUBIT administrators only. Unauthorised access is prohibited.</div>
+
+    {% if error %}
+    <div class="error-box">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="field">
+        <label>Admin Username</label>
+        <input type="text" name="username" placeholder="Enter admin username" required autocomplete="off"/>
+      </div>
+      <div class="field">
+        <label>Admin Password</label>
+        <input type="password" name="password" placeholder="Enter admin password" required/>
+      </div>
+      <button type="submit" class="btn">🔓 Sign In as Admin</button>
+    </form>
+
+    <div class="back-link">
+      <a href="/login">← Back to User Login</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

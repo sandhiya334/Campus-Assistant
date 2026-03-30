@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Queries – AUBIT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:#0a1628; --deep:#0d2147; --royal:#1a3a8f;
+      --gold:#c8952a; --gold-l:#f0b840; --white:#fff;
+      --gray:#f4f6fb; --text:#1a2340; --body:#3d4f6e;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'DM Sans',sans-serif; background:var(--gray); min-height:100vh; }
+
+    .topbar {
+      background:linear-gradient(135deg,var(--navy),var(--deep));
+      padding:0 28px; height:60px;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 2px 12px rgba(0,0,0,.2); position:sticky; top:0; z-index:100;
+    }
+    .topbar-left { display:flex; align-items:center; gap:12px; }
+    .logo-em { width:36px; height:36px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:14px; font-weight:900; color:var(--navy); }
+    .topbar-left h1 { color:#fff; font-family:'Playfair Display',serif; font-size:15px; }
+    .topbar-left p { color:var(--gold-l); font-size:11px; }
+    .topbar-right { display:flex; gap:10px; align-items:center; }
+    .nav-link { color:rgba(255,255,255,.8); text-decoration:none; font-size:13px; font-weight:500; padding:7px 14px; border-radius:7px; transition:.2s; }
+    .nav-link:hover { background:rgba(255,255,255,.1); color:#fff; }
+
+    .main { max-width:800px; margin:0 auto; padding:28px 20px; }
+
+    .page-header { margin-bottom:24px; }
+    .page-header h2 { font-size:22px; font-weight:700; color:var(--text); font-family:'Playfair Display',serif; }
+    .page-header p { font-size:13.5px; color:var(--body); margin-top:4px; }
+
+    .queries-list { display:flex; flex-direction:column; gap:16px; }
+    .query-card {
+      background:#fff; border-radius:14px;
+      box-shadow:0 2px 10px rgba(0,0,0,.06);
+      border-left:4px solid #dde3f0; overflow:hidden;
+    }
+    .query-card.pending { border-left-color:#e8511a; }
+    .query-card.answered { border-left-color:#16a34a; }
+
+    .query-top { padding:18px 20px; }
+    .query-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .query-date { font-size:11.5px; color:#8a9bb5; }
+    .badge {
+      padding:4px 12px; border-radius:20px; font-size:11.5px; font-weight:700;
+    }
+    .badge.pending { background:#fff3ec; color:#e8511a; border:1px solid #ffd0b0; }
+    .badge.answered { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
+    .query-label { font-size:11.5px; font-weight:700; color:#8a9bb5; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .query-text {
+      font-size:14px; color:var(--body); line-height:1.65;
+      background:var(--gray); border-radius:10px; padding:12px 14px;
+    }
+
+    .response-section { border-top:1px solid #eef0f8; padding:16px 20px; background:#fafbff; }
+    .response-label { font-size:11.5px; font-weight:700; color:#8a9bb5; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+    .response-text {
+      background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px;
+      padding:12px 14px; font-size:14px; color:#166534; line-height:1.65;
+    }
+    .pending-msg {
+      display:flex; align-items:center; gap:8px;
+      background:#fff3ec; border:1px solid #ffd0b0; border-radius:10px;
+      padding:12px 14px; font-size:13.5px; color:#9a4500;
+    }
+    .pulse { width:8px; height:8px; background:#e8511a; border-radius:50%; animation:pulse 1.5s infinite; flex-shrink:0; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+
+    .empty-state { text-align:center; padding:60px 20px; }
+    .empty-state .icon { font-size:56px; display:block; margin-bottom:14px; opacity:.4; }
+    .empty-state p { color:var(--body); font-size:15px; margin-bottom:20px; }
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      background:linear-gradient(135deg,var(--royal),#2856c8);
+      color:#fff; padding:12px 24px; border-radius:10px;
+      text-decoration:none; font-size:14px; font-weight:700; transition:.2s;
+    }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(26,58,143,.3); }
+    .back-btn {
+      display:inline-flex; align-items:center; gap:6px;
+      background:var(--gray); border:1.5px solid #dde3f0; color:var(--body);
+      padding:9px 18px; border-radius:9px; text-decoration:none;
+      font-size:13px; font-weight:600; transition:.2s;
+    }
+    .back-btn:hover { border-color:var(--royal); color:var(--royal); background:#f0f3ff; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-em">AU</div>
+    <div>
+      <h1>AUBIT AI Assistant</h1>
+      <p>My Queries</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <a href="/" class="nav-link">🏠 Home</a>
+    <a href="/chatbot" class="nav-link">🤖 Chatbot</a>
+    <a href="/logout" class="nav-link">🚪 Logout</a>
+  </div>
+</div>
+
+<div class="main">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+    <div class="page-header" style="margin-bottom:0;">
+      <h2>📬 My Queries to Admin</h2>
+      <p>Track your questions and responses from the AUBIT administration</p>
+    </div>
+    <a href="/chatbot" class="back-btn">← Back to Chatbot</a>
+  </div>
+
+  <div class="queries-list">
+    {% if queries %}
+      {% for q in queries %}
+      <div class="query-card {{ q['status'] }}">
+        <div class="query-top">
+          <div class="query-header">
+            <div class="query-date">📅 Asked on: {{ q['created_at'] }}</div>
+            <span class="badge {{ q['status'] }}">
+              {% if q['status'] == 'pending' %}⏳ Awaiting Response{% else %}✅ Answered{% endif %}
+            </span>
+          </div>
+          <div class="query-label">Your Query</div>
+          <div class="query-text">{{ q['query'] }}</div>
+        </div>
+
+        <div class="response-section">
+          <div class="response-label">Admin Response</div>
+          {% if q['response'] %}
+            <div class="response-text">
+              🧑‍💼 <strong>AUBIT Administration:</strong><br>{{ q['response'] }}
+            </div>
+            <div style="font-size:11px;color:#8a9bb5;margin-top:8px;">Responded: {{ q['responded_at'] }}</div>
+          {% else %}
+            <div class="pending-msg">
+              <div class="pulse"></div>
+              Your query is pending. The AUBIT team will respond shortly. You can also call <strong>0431-2407946</strong> for urgent queries.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <span class="icon">📭</span>
+        <p>You haven't sent any queries to the admin yet.</p>
+        <a href="/chatbot" class="btn">🤖 Go to Chatbot</a>
+        <p style="margin-top:14px;font-size:13px;color:#8a9bb5;">Use the <strong>Ask Admin</strong> button in the chatbot to send a query.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

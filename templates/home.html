@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AUBIT – University College of Engineering, BIT Campus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --deep-blue: #0d2147;
+      --royal: #1a3a8f;
+      --gold: #c8952a;
+      --gold-light: #f0b840;
+      --cream: #fdf6ec;
+      --white: #ffffff;
+      --gray-light: #f4f6fb;
+      --gray-mid: #8a9bb5;
+      --text-dark: #1a2340;
+      --text-body: #3d4f6e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('/static/images/background.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: var(--navy);
+      color: #aab8d0;
+      font-size: 12px;
+      padding: 6px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: var(--gold-light); text-decoration: none; margin-left: 16px; }
+    .top-bar a:hover { text-decoration: underline; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, var(--deep-blue) 0%, var(--royal) 100%);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+    }
+    .logo-emblem {
+      width: 62px; height: 62px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(200,149,42,0.3);
+      flex-shrink: 0;
+    }
+    .logo-image {
+      height: 50px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .logo-text h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 17px;
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+    }
+    .logo-text p {
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+    nav { display: flex; gap: 4px; }
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255,255,255,0.12);
+      color: var(--gold-light);
+    }
+
+    /* ===== MARQUEE NEWS ===== */
+    .news-bar {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 8px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      overflow: hidden;
+    }
+    .news-label {
+      background: var(--navy);
+      color: var(--gold-light);
+      padding: 3px 12px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .news-scroll {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .news-scroll span {
+      display: inline-block;
+      animation: scroll-news 30s linear infinite;
+    }
+    @keyframes scroll-news {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .news-scroll a { color: var(--navy); text-decoration: none; margin: 0 24px; }
+    .news-scroll a:hover { text-decoration: underline; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, rgba(10, 22, 40, 0.75) 0%, rgba(22, 45, 110, 0.75) 60%, rgba(26, 58, 143, 0.75) 100%), url('/static/images/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 80px 40px;
+      overflow: hidden;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,149,42,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: 40%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(26,58,143,0.4) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(200,149,42,0.2);
+      border: 1px solid rgba(200,149,42,0.5);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero h2 span { color: var(--gold-light); }
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(200,149,42,0.3);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+    .hero-stats {
+      position: absolute;
+      right: 60px; bottom: 50px;
+      display: flex;
+      gap: 32px;
+      z-index: 2;
+    }
+    .stat {
+      text-align: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 18px 24px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold-light);
+      display: block;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section { padding: 70px 40px; }
+    .section-alt { background: var(--gray-light); }
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title .label {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+    .section-title p {
+      color: var(--text-body);
+      font-size: 15px;
+      margin-top: 12px;
+      max-width: 560px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    /* ===== DEPARTMENTS GRID ===== */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .dept-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px 24px;
+      border: 1px solid #e4e9f5;
+      transition: all 0.25s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .dept-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--royal);
+      border-radius: 4px 0 0 4px;
+      transition: width 0.25s;
+    }
+    .dept-card:hover { box-shadow: 0 8px 32px rgba(26,58,143,0.12); transform: translateY(-3px); border-color: #c2cde8; }
+    .dept-card:hover::before { width: 6px; background: var(--gold); }
+    .dept-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--royal), #2856c8);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .dept-card h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .dept-card p { font-size: 12.5px; color: var(--gray-mid); line-height: 1.5; }
+    .dept-card .read-more {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--royal);
+      text-decoration: none;
+    }
+    .dept-card .read-more:hover { color: var(--gold); }
+
+    /* ===== COURSES TABLE ===== */
+    .courses-tabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 20px;
+      border-radius: 6px;
+      border: 1.5px solid #dde3f0;
+      background: var(--white);
+      color: var(--text-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--royal);
+      border-color: var(--royal);
+      color: var(--white);
+    }
+    .tab-btn:hover:not(.active) { border-color: var(--royal); color: var(--royal); }
+    .course-panel { display: none; }
+    .course-panel.active { display: block; }
+    .course-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+    .course-table thead { background: var(--deep-blue); color: var(--white); }
+    .course-table th { padding: 14px 18px; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; }
+    .course-table td { padding: 13px 18px; font-size: 13.5px; border-bottom: 1px solid #eef0f8; color: var(--text-body); }
+    .course-table tr:last-child td { border-bottom: none; }
+    .course-table tr:hover td { background: #f5f7ff; }
+    .fee-badge {
+      background: #e8f0fe;
+      color: var(--royal);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ===== INFO CARDS ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .info-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px 28px;
+      border: 1px solid #e4e9f5;
+      transition: all 0.25s;
+    }
+    .info-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.09); transform: translateY(-3px); }
+    .info-card .icon { font-size: 36px; margin-bottom: 16px; }
+    .info-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text-dark); }
+    .info-card p { color: var(--text-body); font-size: 14px; line-height: 1.7; }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .contact-left h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .contact-left p { color: rgba(255,255,255,0.65); font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+    .contact-items { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+    .contact-item .ci-icon {
+      width: 40px; height: 40px;
+      background: rgba(200,149,42,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .contact-item .ci-text { font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+    .contact-item .ci-text strong { color: var(--white); display: block; margin-bottom: 2px; }
+    .contact-right {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .contact-right h4 { color: var(--gold-light); font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+    .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quick-link-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: rgba(255,255,255,0.8);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick-link-item:hover { background: rgba(200,149,42,0.15); color: var(--gold-light); border-color: rgba(200,149,42,0.3); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #060e1f;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 20px 40px;
+      font-size: 12.5px;
+    }
+    footer span { color: var(--gold); }
+
+    /* ===== CHATBOT BUTTON ===== */
+    .chatbot-fab {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      z-index: 9999;
+    }
+    .chatbot-fab a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--royal), #2856c8);
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 32px rgba(26,58,143,0.45);
+      transition: all 0.3s;
+      animation: fab-bounce 3s ease-in-out infinite;
+    }
+    .chatbot-fab a:hover {
+      background: linear-gradient(135deg, #2856c8, var(--gold));
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 14px 40px rgba(26,58,143,0.55);
+      animation: none;
+    }
+    .chatbot-fab .fab-icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .fab-pulse {
+      position: absolute;
+      top: -4px; right: -4px;
+      width: 14px; height: 14px;
+      background: #2ecc71;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+    }
+    .fab-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: rgba(46,204,113,0.4);
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes fab-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      header { flex-direction: column; padding: 16px 20px; gap: 12px; }
+      nav { flex-wrap: wrap; justify-content: center; }
+      .hero { padding: 50px 20px; min-height: auto; }
+      .hero h2 { font-size: 36px; }
+      .hero-stats { position: static; margin-top: 40px; flex-wrap: wrap; justify-content: center; }
+      .contact-section { grid-template-columns: 1fr; gap: 30px; }
+      .section { padding: 50px 20px; }
+      .top-bar { padding: 6px 20px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>📍 Tiruchirappalli–Pudukkottai NH 336, Tamil Nadu, India</span>
+  <div>
+    <a href="tel:04312407946">📞 0431-2407946</a>
+    <a href="mailto:info@aubit.edu.in">✉ info@aubit.edu.in</a>
+    <a href="#">Anna University</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-area">
+    
+    <img src="/static/images/logo.png" alt="AUBIT Logo" class="logo-image">
+    <div class="logo-text">
+      <h1>University College of Engineering, BIT Campus</h1>
+      <p>Anna University, Tiruchirappalli – 620 024</p>
+    </div>
+  </div>
+  <nav>
+  
+    <a href="#">About</a>
+    <a href="#">Departments</a>
+    <a href="#">Courses</a>
+   
+    <a href="#">Placements</a>
+    <a href="#">Contact</a>
+    <a href="/my-queries" style="background:rgba(200,149,42,0.15);color:var(--gold-light);border:1px solid rgba(200,149,42,0.4);">📬 My Queries</a>
+    <a href="/logout" style="background:rgba(255,80,80,0.12);color:#ffaaaa;border:1px solid rgba(255,80,80,0.2);">🚪 Logout</a>
+  </nav>
+</header>
+
+<!-- NEWS BAR -->
+<div class="news-bar">
+  <span class="news-label">📢 NEWS</span>
+  <div class="news-scroll">
+    <span>
+      <a href="#">Admission Instructions 2025 (English & Tamil) Available</a>
+      &nbsp;•&nbsp;
+      <a href="#">Scholarship Application Open – BC/MBC/DNC Renewal</a>
+      &nbsp;•&nbsp;
+      <a href="#">National Conference on Building Smarter Machines with Math (NCBSMM-25)</a>
+      &nbsp;•&nbsp;
+      <a href="#">Hostel Fees Structure 2025 Released</a>
+      &nbsp;•&nbsp;
+      <a href="#">College Fees Structure 2025 Available – Click Here</a>
+    </span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">🎓 Anna University – BIT Campus</div>
+    <h2>Shape Your Future<br/>at <span>AUBIT</span></h2>
+    <p>University College of Engineering, BIT Campus offers world-class technical education with cutting-edge research, industry connections, and holistic student development since 1999.</p>
+    <div class="hero-btns">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="/chatbot" class="btn-outline">💬 Ask Campus Assist</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">25+</span>
+      <span class="stat-label">Years of Excellence</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">15</span>
+      <span class="stat-label">Departments</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">UG & PG Courses</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2500+</span>
+      <span class="stat-label">Students Enrolled</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="section" id="departments">
+  <div class="section-title">
+    <div class="label">Academic Departments</div>
+    <h3>Explore Our Departments</h3>
+    <p>Sixteen specialized departments offering undergraduate, postgraduate and research programmes across engineering, technology and management.</p>
+  </div>
+  <div class="dept-grid">
+    <div class="dept-card"><div class="dept-icon">🚗</div><h4>Automobile Engineering</h4><p>B.E. Automobile, Mechanical & Smart Manufacturing</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">🧬</div><h4>Bio-Technology</h4><p>B.Tech Biotechnology, M.Tech Bioinformatics, Ph.D</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">🏗️</div><h4>Civil Engineering</h4><p>B.E. Civil, M.E. Environmental & Structural Engg</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">⚗️</div><h4>Chemistry</h4><p>Service department for B.E./B.Tech & research</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">💻</div><h4>Computer Applications</h4><p>MCA, MCA Lateral Entry, Ph.D</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">⚡</div><h4>Electrical & Electronics</h4><p>B.E. EEE, B.E. Electrical & Computer Engg, M.E.</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">📡</div><h4>Electronics & Communication</h4><p>B.E. ECE, B.E. VLSI, M.E. Communication Systems</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">📝</div><h4>English</h4><p>Language lab, communication & soft skills training</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">🖥️</div><h4>Information Technology</h4><p>B.Tech IT, B.E. CSE, M.E. CSE, Software & Pervasive</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">📊</div><h4>Management Studies</h4><p>MBA, Ph.D in Management</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">📐</div><h4>Mathematics</h4><p>Foundation for engineering & technology programmes</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">🛢️</div><h4>Petrochemical Technology</h4><p>B.Tech Petrochemical, M.Tech Chemical Engg – NBA Accredited</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">💊</div><h4>Pharmaceutical Technology</h4><p>B.Tech Pharma, M.Tech Pharma Biotech – DST-FIST</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">🔬</div><h4>Physics</h4><p>Nanoscience, M.Tech NanoSci & Technology, Ph.D</p><a href="#" class="read-more">Read More →</a></div>
+    <div class="dept-card"><div class="dept-icon">⚽</div><h4>Physical Education</h4><p>Sports, games, tournaments – State & National level</p><a href="#" class="read-more">Read More →</a></div>
+  </div>
+</section>
+
+<!-- COURSES & FEES -->
+<section class="section section-alt" id="courses">
+  <div class="section-title">
+    <div class="label">Programmes Offered</div>
+    <h3>Courses & Fee Structure</h3>
+    <p>All fees shown are per year. For the latest fee details always refer to the official College Fees Structure PDF.</p>
+  </div>
+  <div class="courses-tabs">
+    <button class="tab-btn active" onclick="showTab('ug')">UG Programmes</button>
+    <button class="tab-btn" onclick="showTab('pg')">PG Programmes</button>
+    <button class="tab-btn" onclick="showTab('pt')">Part-Time PG</button>
+  </div>
+
+  <div class="course-panel active" id="panel-ug">
+    <table class="course-table">
+      <thead><tr><th>Programme</th><th>Department</th><th>Duration</th><th>Eligibility</th><th>Fee/Year</th></tr></thead>
+      <tbody>
+        <tr><td>B.E. Automobile Engineering</td><td>Automobile Engg</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Mechanical Engineering</td><td>Automobile Engg</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Mechanical Engg & Smart Manufacturing</td><td>Automobile Engg</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Mechanical Engineering (Tamil Medium)</td><td>Automobile Engg</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.Tech Bio-Technology</td><td>Bio-Technology</td><td>4 Years</td><td>10+2 PCM/Biology</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Civil Engineering</td><td>Civil Engg</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Civil Engg (Environmental Engg)</td><td>Civil Engg</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Civil Engineering (Tamil Medium)</td><td>Civil Engg</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Electrical & Electronics Engineering</td><td>EEE</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Electrical & Computer Engineering</td><td>EEE</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Electronics & Communication Engineering</td><td>ECE</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. ECE (VLSI Design & Technology)</td><td>ECE</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.Tech Information Technology</td><td>IT</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. Computer Science Engineering</td><td>CSE</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. CSE (Data Science)</td><td>CSE</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.E. CSE (AI & Machine Learning)</td><td>CSE</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.Tech Petrochemical Technology</td><td>Petrochemical Tech</td><td>4 Years</td><td>10+2 PCM</td><td><span class="fee-badge">₹30,000</span></td></tr>
+        <tr><td>B.Tech Pharmaceutical Technology</td><td>Pharmaceutical Tech</td><td>4 Years</td><td>10+2 PCM/Biology</td><td><span class="fee-badge">₹30,000</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="course-panel" id="panel-pg">
+    <table class="course-table">
+      <thead><tr><th>Programme</th><th>Department</th><th>Duration</th><th>Eligibility</th><th>Fee/Year</th></tr></thead>
+      <tbody>
+        <tr><td>M.E. Structural Engineering</td><td>Civil Engg</td><td>2 Years</td><td>B.E./B.Tech relevant</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Environmental Engineering</td><td>Civil Engg</td><td>2 Years</td><td>B.E./B.Tech relevant</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Thermal Engineering</td><td>Mechanical Engg</td><td>2 Years</td><td>B.E./B.Tech Mech/Auto</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Manufacturing Engineering</td><td>Mechanical Engg</td><td>2 Years</td><td>B.E./B.Tech Mech</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Energy Engineering</td><td>Mechanical Engg</td><td>2 Years</td><td>B.E./B.Tech relevant</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Power Systems Engineering</td><td>EEE</td><td>2 Years</td><td>B.E./B.Tech EEE</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Communication Systems</td><td>ECE</td><td>2 Years</td><td>B.E./B.Tech ECE</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Computer Science and Engineering</td><td>CSE/IT</td><td>2 Years</td><td>B.E./B.Tech CSE/IT</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Software Engineering</td><td>CSE/IT</td><td>2 Years</td><td>B.E./B.Tech CSE/IT</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Pervasive Computing Technologies</td><td>CSE/IT</td><td>2 Years</td><td>B.E./B.Tech CSE/IT</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.Tech Nano Science and Technology</td><td>Physics</td><td>2 Years</td><td>B.E./B.Tech or Science</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.Tech Biotechnology (Bioinformatics)</td><td>Bio-Technology</td><td>2 Years</td><td>B.E./B.Tech BioTech</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.Tech Chemical Engineering</td><td>Petrochemical Tech</td><td>2 Years</td><td>B.E./B.Tech Chemical</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.Tech Pharmaceutical Biotechnology</td><td>Pharmaceutical Tech</td><td>2 Years</td><td>B.E./B.Tech Pharma/Bio</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.C.A</td><td>Computer Applications</td><td>2 Years</td><td>UG with Maths</td><td><span class="fee-badge">₹36,000</span></td></tr>
+        <tr><td>M.C.A – Lateral Entry</td><td>Computer Applications</td><td>2 Years</td><td>BCA/B.Sc CS</td><td><span class="fee-badge">₹36,000</span></td></tr>
+        <tr><td>M.B.A</td><td>Management Studies</td><td>2 Years</td><td>Any UG degree</td><td><span class="fee-badge">₹60,000</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="course-panel" id="panel-pt">
+    <table class="course-table">
+      <thead><tr><th>Programme</th><th>Department</th><th>Duration</th><th>Eligibility</th><th>Fee/Year</th></tr></thead>
+      <tbody>
+        <tr><td>M.E. Structural Engineering (Part-Time)</td><td>Civil Engg</td><td>3 Years</td><td>B.E./B.Tech + work exp</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Power Systems Engineering (Part-Time)</td><td>EEE</td><td>3 Years</td><td>B.E./B.Tech + work exp</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Communication Systems (Part-Time)</td><td>ECE</td><td>3 Years</td><td>B.E./B.Tech + work exp</td><td><span class="fee-badge">₹40,000</span></td></tr>
+        <tr><td>M.E. Computer Science & Engg (Part-Time)</td><td>CSE/IT</td><td>3 Years</td><td>B.E./B.Tech + work exp</td><td><span class="fee-badge">₹40,000</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HOSTEL & FACILITIES -->
+<section class="section" id="facilities">
+  <div class="section-title">
+    <div class="label">Campus Life</div>
+    <h3>Hostel & Campus Facilities</h3>
+    <p>AUBIT provides a vibrant campus life with modern infrastructure for academic and personal growth.</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="icon">🏠</div>
+      <h4>On-Campus Hostels</h4>
+      <p>Separate boys and girls hostels accommodating ~1300 boys and ~1200 girls. Rooms with 24×7 water, RO drinking water, mess, Wi-Fi and wardens.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📚</div>
+      <h4>Central Library</h4>
+      <p>Well-stocked library with national and international journals, digital resources and quiet reading spaces for all students and researchers.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🔬</div>
+      <h4>Research Labs</h4>
+      <p>DST-FIST, AICTE-MODROB sponsored labs with advanced instruments across all departments. Funded research worth crores.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🏆</div>
+      <h4>Sports & Games</h4>
+      <p>Excellent sports infrastructure. Students achieve Zonal, State and National level medals. Regular coaching for boys and girls teams.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">💼</div>
+      <h4>Placement Cell</h4>
+      <p>Central placement training from 3rd year. On-campus drives by reputed MNCs and core companies every year across all disciplines.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🎓</div>
+      <h4>Scholarships</h4>
+      <p>BC/MBC/DNC and other state & central government scholarships available. Help Desk assists with applications and renewals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-left">
+    <h3>Get in Touch</h3>
+    <p>Have questions about admissions, courses, fees or campus life? Reach out to us or use our AI Assistant for instant answers 24/7.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text"><strong>Address</strong>University College of Engineering, BIT Campus, Anna University, Tiruchirappalli – 620 024, Tamil Nadu</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div class="ci-text"><strong>Phone</strong>0431-2407946 | Help Desk: 0431-2407095</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-text"><strong>Email</strong>info@aubit.edu.in | helpdesk_ucebit@annauniv.edu</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h4>Quick Links</h4>
+    <div class="quick-links">
+      <a href="#" class="quick-link-item">📋 Mandatory Disclosure</a>
+      <a href="#" class="quick-link-item">🎓 Scholarships</a>
+      <a href="#" class="quick-link-item">🏠 Hostel Info</a>
+      <a href="#" class="quick-link-item">🛡️ Anti-Ragging</a>
+      <a href="#" class="quick-link-item">🔬 R&D Projects</a>
+      <a href="#" class="quick-link-item">📑 Patents</a>
+      <a href="#" class="quick-link-item">🎯 Placements</a>
+      <a href="#" class="quick-link-item">📰 Student Activities</a>
+      <a href="#" class="quick-link-item">📚 Library</a>
+      <a href="#" class="quick-link-item">⚽ Sports</a>
+      <a href="/chatbot" class="quick-link-item" style="background:rgba(200,149,42,0.15);border-color:rgba(200,149,42,0.4);color:#f0b840;">🤖 AI Assistant</a>
+      <a href="#" class="quick-link-item">📞 Help Desk</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>©University College of Engineering, BIT Campus, Anna University, Tiruchirappalli – 620 024 &nbsp;|&nbsp;<span>♥</span> for AUBIT</p>
+</footer>
+
+<!-- CHATBOT FAB -->
+<div class="chatbot-fab">
+  <a href="/chatbot">
+    <div class="fab-icon">🤖</div>
+    <span>Ask Campus Assist</span>
+    <div class="fab-pulse"></div>
+  </a>
+</div>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.course-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

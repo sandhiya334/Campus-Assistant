@@ -1,0 +1,60 @@
+Fee Structure
+  - B.E. Automobile Engineering | UG | Automobile Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Mechanical Engineering | UG | Automobile Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Mechanical Engineering and Smart Manufacturing | UG | Automobile Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Mechanical Engineering (Tamil Medium) | UG | Automobile Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+
+
+  - B.Tech Bio-Technology | UG | Bio-Technology | 4 Years | Full-Time | Eligibility: 10+2 with Biology/Mathematics, Physics, Chemistry | Fee: ₹30000/year
+
+
+  - B.E. Civil Engineering | UG | Civil Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Civil Engineering (Environmental Engineering) | UG | Civil Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Civil Engineering (Tamil Medium) | UG | Civil Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+
+
+  - B.E. Electrical & Electronics Engineering | UG | Electrical & Electronics Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Electrical & Computer Engineering | UG | Electrical & Electronics Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+
+
+  - B.E. Electronics and Communication Engineering | UG | Electronics & Communication Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Electronics and Communication Engineering (VLSI Design & Technology) | UG | Electronics & Communication Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+
+
+  - B.Tech Information Technology | UG | Information Technology | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Computer Science Engineering | UG | Computer Science Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Computer Science Engineering (Data Science) | UG | Computer Science Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+  - B.E. Computer Science Engineering (Artificial Intelligence & Machine Learning) | UG | Computer Science Engineering | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+
+
+  - B.Tech Petrochemical Technology | UG | Petrochemical Technology | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics | Fee: ₹30000/year
+
+
+  - B.Tech Pharmaceutical Technology | UG | Pharmaceutical Technology | 4 Years | Full-Time | Eligibility: 10+2 with Physics, Chemistry, Mathematics/Biology | Fee: ₹30000/year
+
+
+  - M.E. Structural Engineering | PG | Civil Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in relevant Engineering discipline | Fee: ₹40000/year
+  - M.E. Environmental Engineering | PG | Civil Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in relevant Engineering discipline | Fee: ₹40000/year
+  - M.E. Thermal Engineering | PG | Mechanical Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in Mechanical/Automobile | Fee: ₹40000/year
+  - M.E. Manufacturing Engineering | PG | Mechanical Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in Mechanical | Fee: ₹40000/year
+  - M.E. Energy Engineering | PG | Mechanical Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in relevant field | Fee: ₹40000/year
+  - M.E. Power Systems Engineering | PG | Electrical & Electronics Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in EEE | Fee: ₹40000/year
+  - M.E. Communication Systems | PG | Electronics & Communication Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in ECE | Fee: ₹40000/year
+  - M.E. Computer Science and Engineering | PG | Computer Science Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in CSE/IT | Fee: ₹40000/year
+  - M.E. Software Engineering | PG | Computer Science Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in CSE/IT | Fee: ₹40000/year
+  - M.E. Pervasive Computing Technologies | PG | Computer Science Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in CSE/IT | Fee: ₹40000/year
+  - M.Tech Nano Science and Technology | PG | Nano Science | 2 Years | Full-Time | Eligibility: B.E./B.Tech or relevant Science degree | Fee: ₹40000/year
+  - M.Tech Biotechnology (Bioinformatics) | PG | Bio-Technology | 2 Years | Full-Time | Eligibility: B.E./B.Tech in Biotechnology or related field | Fee: ₹40000/year
+  - M.Tech Chemical Engineering | PG | Chemical Engineering | 2 Years | Full-Time | Eligibility: B.E./B.Tech in Chemical Engineering | Fee: ₹40000/year
+  - M.Tech Pharmaceutical Biotechnology | PG | Pharmaceutical Technology | 2 Years | Full-Time | Eligibility: B.E./B.Tech in Pharmaceutical/Biotechnology | Fee: ₹40000/year
+
+
+  - M.C.A | PG | Computer Applications | 2 Years | Full-Time | Eligibility: Any UG degree with Mathematics at 10+2 or Graduation level | Fee: ₹36000/year
+  - M.C.A - Lateral Entry | PG | Computer Applications | 2 Years | Lateral Entry | Eligibility: BCA/B.Sc Computer Science or equivalent | Fee: ₹36000/year
+  - M.B.A | PG | Management Studies | 2 Years | Full-Time | Eligibility: Any UG degree from recognized university | Fee: ₹60000/year
+
+
+  - M.E. Structural Engineering (Part-Time) | PG | Civil Engineering | 3 Years | Part-Time | Eligibility: B.E./B.Tech with work experience | Fee: ₹40000/year
+  - M.E. Power Systems Engineering (Part-Time) | PG | Electrical & Electronics Engineering | 3 Years | Part-Time | Eligibility: B.E./B.Tech with work experience | Fee: ₹40000/year
+  - M.E. Communication Systems (Part-Time) | PG | Electronics & Communication Engineering | 3 Years | Part-Time | Eligibility: B.E./B.Tech with work experience | Fee: ₹40000/year
+  - M.E. Computer Science and Engineering (Part-Time) | PG | Computer Science Engineering | 3 Years | Part-Time | Eligibility: B.E./B.Tech with work experience | Fee: ₹40000/year;
